@@ -111,6 +111,32 @@
 		});
 		t.append(tb); wrap.append(t); det.append(wrap); fig.append(det);
 	}
+	function mountSensitivity() {
+		const body = document.getElementById('sensitivity-results');
+		if (!body) return;
+		const normality = document.getElementById('cell-normality-p');
+		if (normality) normality.textContent = R.h3.normality.p < 0.001 ? 'p < 0.001' : `p = ${R.h3.normality.p.toFixed(4)}`;
+		const checks = [...R.h3.checks, { ...R.h3.plantCluster, label: 'Plant-level paired t-test (cluster-robust)' }];
+		checks.forEach((check) => {
+			const tr = document.createElement('tr');
+			const values = [
+				check.label,
+				`${s1(check.est)} ${check.unit}`,
+				check.lo == null || check.hi == null ? 'Not reported' : `${f1(check.lo)} to ${f1(check.hi)}`,
+				check.p < 0.001 ? 'p < 0.001' : `p = ${check.p.toFixed(4).replace(/0+$/, '').replace(/\.$/, '')}`,
+				check.decision === 'Reject H0' ? 'Reject H₀' : 'Fail to reject H₀',
+			];
+			values.forEach((value, index) => {
+				const cell = document.createElement(index === 0 ? 'th' : 'td');
+				if (index === 0) cell.scope = 'row';
+				cell.textContent = value;
+				tr.append(cell);
+			});
+			body.append(tr);
+		});
+	}
+	mountSensitivity();
+
 	function rowHover(sel, tipFor) {
 		sel.attr('tabindex', 0)
 			.on('pointermove', function (ev, d) { const [rows, title] = tipFor(d); showTip(rows, title, at(ev, this)); })
@@ -128,10 +154,9 @@
 		let yy = 0;
 		groups.forEach((g) => { items.push({ head: g.island, y: yy }); yy += headH; g.cells.forEach((c) => { items.push({ cell: c, y: yy }); yy += rowH; }); });
 		const h = yy, w = W - m.left - m.right;
-		const svg = svgIn(plot, W, h + m.top + m.bottom).attr('aria-label', 'Dumbbell chart: dry and wet season estimated generation per MW for each of 19 grid cells. 18 cells are higher in the dry season; only C13 is higher in the wet season.');
+		const svg = svgIn(plot, W, h + m.top + m.bottom).attr('aria-label', 'Dumbbell chart: dry and wet season estimated generation per MW for each of 19 grid cells on a horizontal axis from 2 to 6 MWh/day per MW. 18 cells are higher in the dry season; only C13 is higher in the wet season.');
 		const g = svg.append('g').attr('transform', `translate(${m.left},${m.top})`);
-		const vals = R.h3.cells.flatMap((c) => [c.dryMW, c.wetMW]);
-		const x = d3.scaleLinear().domain([d3.min(vals) - 0.08, d3.max(vals) + 0.08]).nice().range([0, w]);
+		const x = d3.scaleLinear().domain([2, 6]).range([0, w]);
 		gridX(g, x, h, narrow ? 4 : 8);
 		xAxis(g, x, h, narrow ? 4 : 8, f1, narrow ? 'MWh/day per installed MW' : 'Estimated generation per installed MW (MWh/day per MW)', w);
 

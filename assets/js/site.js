@@ -40,7 +40,7 @@
 		const t0 = performance.now(), dur = 1400;
 		const tick = (t) => {
 			const p = Math.min(1, (t - t0) / dur);
-			el.textContent = String(Math.round(end * (1 - Math.pow(1 - p, 3))));
+			el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))).toLocaleString('en-US');
 			if (p < 1) requestAnimationFrame(tick);
 		};
 		requestAnimationFrame(tick);

@@ -117,6 +117,11 @@ for x in cells_ws:
                       'island': cell_island[x[0]], 'dry': r(x[4], 1), 'wet': r(x[5], 1), 'diff': r(x[6], 1),
                       'pct': r(x[7], 4), 'dryMW': r(x[11], 3), 'wetMW': r(x[12], 3), 'diffMW': r(x[13], 3)})
 chk = rows(wb3['RQ3_Cell_Checks'])
+cell_test = rows(wb3['RQ3_Cell_Test'])
+plant_sensitivity = rows(wb3['RQ3_Sensitivity'])
+cluster_plant = next(x for x in plant_sensitivity if x[0] == 'PL-S2c')
+normality_w = next(x[4] for x in cell_test if x[3] == 'Shapiro–Wilk W (Python)')
+normality_p = next(x[4] for x in cell_test if x[3] == 'Shapiro–Wilk p (Python)')
 checks = []
 labels = {
     'P': 'Main test: paired t-test on cell totals', 'S1': 'Wilcoxon signed-rank (ranks, not sizes)',
@@ -145,6 +150,11 @@ out['h3'] = {
     'dryHigher': sum(c['diff'] > 0 for c in cells), 'cellsN': len(cells),
     'disagree': sum(c['decision'] != P['decision'] for c in checks[1:]), 'checksN': len(checks) - 1,
     'cells': cells, 'checks': checks,
+    'normality': {'test': 'Shapiro-Wilk', 'w': r(normality_w, 4), 'p': float(normality_p)},
+    'plantCluster': {'id': cluster_plant[0], 'n': int(cluster_plant[3]), 'unit': cluster_plant[7],
+                     'est': r(cluster_plant[6], 3), 'lo': r(cluster_plant[13], 3),
+                     'hi': r(cluster_plant[14], 3), 'p': float(cluster_plant[15]),
+                     'decision': cluster_plant[18]},
     'c01share': r(next(c for c in cells if c['id'] == 'C01')['mw'] / sum(c['mw'] for c in cells) * 100, 0),
 }
 # plant locations for the hero map

@@ -716,6 +716,16 @@ h2, .display-h3 {
 .chart-table th { position: sticky; top: 0; background: var(--paper); font-weight: 600; color: var(--ink); }
 .chart-table .num { text-align: right; }
 
+.plot-reading {
+	margin-top: 18px;
+	padding-top: 14px;
+	border-top: 1px solid var(--grid);
+	color: var(--ink-soft);
+	font-size: .92rem;
+	line-height: 1.6;
+}
+.plot-reading strong { color: var(--ink); }
+
 .bridge {
 	max-width: 66ch;
 	margin-top: clamp(32px, 4vw, 48px);
@@ -785,6 +795,61 @@ h2, .display-h3 {
 .eda-figure img { display: block; width: 100%; height: auto; }
 .eda-map img { max-width: 760px; margin-inline: auto; }
 
+.sensitivity { margin-top: clamp(40px, 5vw, 64px); }
+.sensitivity h3, .conclusion-grid h3 {
+	font-family: var(--serif);
+	font-size: clamp(1.7rem, 2.5vw, 2.3rem);
+	font-weight: 400;
+	line-height: 1.1;
+}
+.sensitivity-intro, .sensitivity-note {
+	max-width: 78ch;
+	margin-top: 14px;
+	color: var(--ink-soft);
+}
+.sensitivity-table-wrap {
+	margin-top: 22px;
+	overflow-x: auto;
+	background: var(--paper);
+	border: 1px solid var(--sage-line);
+	border-radius: 6px;
+}
+.sensitivity-table {
+	width: 100%;
+	min-width: 760px;
+	border-collapse: collapse;
+	font-size: .9rem;
+	font-variant-numeric: tabular-nums;
+}
+.sensitivity-table th, .sensitivity-table td {
+	padding: 12px 16px;
+	border-bottom: 1px solid var(--grid);
+	text-align: left;
+	vertical-align: top;
+}
+.sensitivity-table thead th {
+	position: sticky;
+	top: 0;
+	background: var(--paper);
+	color: var(--forest);
+	font-weight: 600;
+}
+.sensitivity-table tbody th { font-weight: 500; }
+.sensitivity-table tbody tr:last-child th, .sensitivity-table tbody tr:last-child td { border-bottom: 0; }
+.sensitivity-note { font-size: .9rem; }
+
+.conclusion-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: clamp(24px, 4vw, 56px);
+}
+.conclusion-grid article {
+	padding-top: 20px;
+	border-top: 1px solid var(--sage-line);
+}
+.conclusion-grid h3 { margin-bottom: 14px; }
+.conclusion-grid p { color: var(--ink-soft); }
+
 
 /* ---------- Footer ---------- */
 .site-footer { padding-block: 36px; }
@@ -799,6 +864,7 @@ h2, .display-h3 {
 
 @media (max-width: 900px) {
 	.verdicts, .figures, .chart-pair { grid-template-columns: 1fr; }
+	.conclusion-grid { grid-template-columns: 1fr; }
 	.formula { grid-template-columns: 1fr; }
 	.hero { min-height: auto; }
 	.hero-grid { grid-template-columns: 1fr; }
